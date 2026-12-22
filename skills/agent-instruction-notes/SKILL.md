@@ -61,6 +61,9 @@ These come from four personal agents on Hermes, three chatting on GPT-6.3 Astra 
 
 - We rewrote the agents' instructions for accuracy: stale facts, lines in conflict, scripted steps. About 90 contradictions were settled, and the texts ended about as long as they began. Three of the four agents were then replayed on past requests, old text against new, 85 requests counted, with two blind judges. They found no detectable difference and nothing that blocked the change. The gain was fewer conflicts, not a score.
 - Shortening loses things. In a separate cleanup of a build repo's rule and memory files, the editing model dropped facts that were still true, and two approval rules came back looser. Compare every shortened text with its original, and search for permission wording as a separate pass.
+- Anthropic keeps the main skill file short and puts the rest in files read only when needed ([best practices][a-skills]). We split 10 long skills that way, word for word. Three moved passages were missed or half used on questions they answered, and went back. Move only what applies to a rare situation, and name that situation in the pointer. Then search the agent's other skills and jobs for the headings you moved, and ask the agent to check its own files: that found pointers to moved sections that the replay had not shown.
+- Splitting saved little. On two agents, 60 runs each per version, uncached input fell about 5 percent and total input did not fall. Do it for focus.
+- A replay does not show a lost rule. On one rewritten skill two blind judges found no clear difference over 30 questions, and a line-by-line comparison by a second model family still found about 20 small losses. Do both.
 - We keep one text per agent for every model in its fallback chain and put a family's differences in settings. Separate copies per family is the other road.
 - Agents that edit their own skills mostly do it well by a reader's judgment. Two judges, one from each model family, kept or shortened 88 percent of 180 sampled self-edits. That measures the edits as written, not how the agents then performed. We let the edits land and review them afterward.
 - A test copy of an agent can answer on its fallback model when its sign-in is missing, and the run still completes. Check which model served each run before you read a result.
@@ -72,6 +75,7 @@ Read on the date shown. A note above without a link is ours.
 
 - [a-56] Anthropic, "Prompting Claude Opus 5.6", read 2026-12-22
 - [a-blog] Anthropic, "Getting the most out of Opus 5.6", 2026-12-21
+- [a-skills] Anthropic, "Skill authoring best practices", read 2026-12-22
 - [a-creator] Anthropic, `skill-creator` plugin, read 2026-12-22
 - [cc-best] Claude Code, best practices, read 2026-12-22
 - [o-63] OpenAI, "Using GPT-6.3", read 2026-12-22
@@ -82,6 +86,7 @@ Read on the date shown. A note above without a link is ours.
 
 [a-56]: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
 [a-blog]: https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
+[a-skills]: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
 [a-creator]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/skill-creator/skills/skill-creator/SKILL.md
 [cc-best]: https://code.claude.com/docs/en/best-practices
 [o-63]: https://developers.openai.com/api/docs/guides/latest-model
