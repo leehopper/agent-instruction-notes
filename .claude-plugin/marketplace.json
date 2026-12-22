@@ -1,0 +1,16 @@
+{
+  "name": "agent-instruction-notes",
+  "owner": {
+    "name": "Lee Hopper"
+  },
+  "metadata": {
+    "description": "One page of dated notes on writing instructions for AI agents."
+  },
+  "plugins": [
+    {
+      "name": "agent-instruction-notes",
+      "source": "./",
+      "description": "One page of dated notes on writing instructions for AI agents, as a skill."
+    }
+  ]
+}

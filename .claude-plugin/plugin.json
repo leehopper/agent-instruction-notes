@@ -1,0 +1,11 @@
+{
+  "name": "agent-instruction-notes",
+  "version": "0.1.0",
+  "description": "One page of dated notes on writing instructions for AI agents, as a skill.",
+  "author": {
+    "name": "Lee Hopper",
+    "url": "https://github.com/leehopper"
+  },
+  "repository": "https://github.com/leehopper/agent-instruction-notes",
+  "license": "MIT"
+}
