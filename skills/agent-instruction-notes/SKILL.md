@@ -61,6 +61,9 @@ These come from four personal agents on Hermes, three chatting on GPT-6.3 Astra 
 
 - We rewrote the agents' instructions for accuracy: stale facts, lines in conflict, scripted steps. About 90 contradictions were settled, and the texts ended about as long as they began. Three of the four agents were then replayed on past requests, old text against new, 85 requests counted, with two blind judges. They found no detectable difference and nothing that blocked the change. The gain was fewer conflicts, not a score.
 - Shortening loses things. In a separate cleanup of a build repo's rule and memory files, the editing model dropped facts that were still true, and two approval rules came back looser. Compare every shortened text with its original, and search for permission wording as a separate pass.
+- To make a long skill leaner, we moved the passages that apply to one situation into reference files, word for word, and left the rest alone. Anthropic describes the same layout: the main file is read when the skill is relevant, and other files only when needed ([skill best practices][a-skills]). It was not free. Three moved passages were missed or half used on questions they answered, and went back into the main file. Move a passage only when its situation is rare and the pointer can name it in words a person would use. Then search the agent's other skills, rules and job prompts for the headings you moved, because they may send the reader to a section that is no longer there. Asking each agent to check its own new files found several of these, plus pointers that named too few situations, after the replay and the reviews had passed.
+- The saving from that layout was small. We ran two agents on the same 30 requests twice with the old files and twice with the new. The main files of the split skills were a quarter to four fifths shorter, but new input (everything not read from the prompt cache) fell only about 5 percent per run, and total input did not fall. Do it for focus, and rank the skills by length times how often they load before you start.
+- One agent's main skill was rewritten in full. The whole came out 15 percent shorter, and the part it reads on every run fell by more than half, because plans that few questions need moved to their own file. Two blind judges leaned toward it over 30 questions (averaged over the judges, about 6 more wins than losses, p 0.08, so not a proven gain). A second model family then compared it line by line and still found about 20 small losses, one of them a limit that had become harder to reach. The replay had not shown those. Do both.
 - We keep one text per agent for every model in its fallback chain and put a family's differences in settings. Separate copies per family is the other road.
 - Agents that edit their own skills mostly do it well by a reader's judgment. Two judges, one from each model family, kept or shortened 88 percent of 180 sampled self-edits. That measures the edits as written, not how the agents then performed. We let the edits land and review them afterward.
 - A test copy of an agent can answer on its fallback model when its sign-in is missing, and the run still completes. Check which model served each run before you read a result.
@@ -72,6 +75,7 @@ Read on the date shown. A note above without a link is ours.
 
 - [a-56] Anthropic, "Prompting Claude Opus 5.6", read 2026-12-22
 - [a-blog] Anthropic, "Getting the most out of Opus 5.6", 2026-12-21
+- [a-skills] Anthropic, "Skill authoring best practices", read 2026-12-22
 - [a-creator] Anthropic, `skill-creator` plugin, read 2026-12-22
 - [cc-best] Claude Code, best practices, read 2026-12-22
 - [o-63] OpenAI, "Using GPT-6.3", read 2026-12-22
@@ -82,6 +86,7 @@ Read on the date shown. A note above without a link is ours.
 
 [a-56]: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
 [a-blog]: https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
+[a-skills]: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
 [a-creator]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/skill-creator/skills/skill-creator/SKILL.md
 [cc-best]: https://code.claude.com/docs/en/best-practices
 [o-63]: https://developers.openai.com/api/docs/guides/latest-model
