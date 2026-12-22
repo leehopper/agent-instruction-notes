@@ -20,10 +20,10 @@ Claude Code:
 Hermes Agent:
 
 ```
-hermes skills tap add leehopper/agent-instruction-notes
+hermes skills install leehopper/agent-instruction-notes/skills/agent-instruction-notes
 ```
 
-Then install the `agent-instruction-notes` skill from that tap.
+To follow changes instead of holding a copy, clone this repo and add its `skills` folder to `skills.external_dirs` in the agent's config.
 
 Codex, or any tool that reads `~/.agents/skills`: clone this repo and link `skills/agent-instruction-notes` into that folder.
 
