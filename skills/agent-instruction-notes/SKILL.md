@@ -10,7 +10,7 @@ Short, dated notes for anyone changing text a model reads as instructions: an ag
 
 This is a supplement. The model vendors and the agent harnesses publish how to write these texts, and they keep that current. Start with their tools. The notes below hold only what is newer than those tools, or what we learned running long-lived agents that they do not cover. A note is deleted once the tools say it.
 
-Last checked 2026-12-22 against Claude Opus 5.6 and Fable 5.2, GPT-6.3 Astra, Gemini 4 Neon and Hermes Agent 1.0.8.
+Last checked 2026-12-22 against Claude Opus 5.6 and Fable 5.2, GPT-6.3 Astra, Gemini 4 Neon and Hermes Agent 1.0.8, and 2026-12-23 against Claude Sonnet 5.6.
 
 ## Start with the native tool
 
@@ -31,7 +31,8 @@ Anthropic and OpenAI now give the same advice for a new model: keep your prompts
 - Both newest models test and check more by themselves. Lines such as "always run the tests" or "double-check your work" can now cost time for nothing. Say how much checking you want. [Anthropic][a-blog] · [OpenAI][o-blog]
 - A boundary written in strong words for a model that went too far can make the new one stop early. Name the act that needs a yes, and name the routine work that needs none. [OpenAI][o-blog] · [Anthropic][a-56]
 - A rule that must hold every time needs enforcing in the application as well. Anthropic says so of its own sample text: a prompt is not a guarantee. [Anthropic][a-56]
-- How hard the model thinks is a setting on all three. A level does not mean the same amount of thinking on a new version, so test several on your own tasks. [Anthropic][a-56] · [Google][g-think]
+- How hard the model thinks is a setting on all three. A level does not mean the same amount of thinking on a new version, so set it again for the new model and test several on your own tasks. Anthropic starts Opus 5.6 and Sonnet 5.6 at medium. [Anthropic][a-56] · [Anthropic][a-s56] · [Google][g-think]
+- A line the old model discounted can be followed in full by the new one. Anthropic says a formatting rule written for an earlier model can do more than you intend on Sonnet 5.6, and we saw it with "report every issue" in a code reviewer (below). Read standing text for "every", "always" and "any", and say what is worth acting on. [Anthropic][a-s56]
 
 ### Claude Opus 5.6
 
@@ -69,11 +70,24 @@ These come from four personal agents on Hermes, three chatting on GPT-6.3 Astra 
 - A test copy of an agent can answer on its fallback model when its sign-in is missing, and the run still completes. Check which model served each run before you read a result.
 - A replay of an old request cannot show what a new text does when the copy remembers how that request ended. One copy answered the same with and without the new skill for that reason. Use fresh requests there.
 
+### A code reviewer moved from Claude 5.5 to 5.6
+
+These come from a multi-agent code review tool, measured on public pull requests with known bugs, scored by model judges, mostly in single runs. None of it was tested on assistants or on writing.
+
+- Changing only the model names cost more with no clear gain in bugs found: $5.61 to $12.08 a review and 9.3 to 14.1 comments a pull request (15 pull requests, 66 known bugs). One line may explain much of it: "Report every issue you find, including uncertain claims." The older models held back and the new ones did what it said. That cause is likely, not proven.
+- Stating the bar for a comment, in place of "every issue", cut comments about 45 percent and cost about 40 percent, and found 28 bugs against 30 (six pull requests, one run). The new line asks for an issue traced in the code that the author would want fixed before merging, and for the input, caller or state that fails and the wrong result, or the documented rule it breaks.
+- Retest the wording when the design changes. In the redesigned tool the "every issue" line found 144 of 158 known bugs against 130, at 7.3 comments a pull request against 3.8 and $4.75 a review against $3.41 (61 pull requests, one round). Choose by which costs more, a miss or noise.
+- Lower effort did not fix too much output: comments went from 18.7 at medium to 17.8 at low. High cost more for little gain.
+- Checking stages have to earn their place again. They were about 41 percent of the price. By sampled estimates they stopped about 40 false claims in 51 reviews on 5.5 and about 6 in 63 on 5.6, and they held back some real bugs. A checker should ask whether a comment is worth raising, not only whether it is true.
+- Try the plain version again after each model release. One model in one context with a structured prompt and no checking stage found 91 percent of known bugs at $0.56 a review. The multi-agent redesign found 88 percent at $4.82 (123 pull requests it was not tuned on).
+- Check the judge before you trust the score. A judge that saw only a snippet marked true comments wrong.
+
 ## Sources
 
 Read on the date shown. A note above without a link is ours.
 
 - [a-56] Anthropic, "Prompting Claude Opus 5.6", read 2026-12-22
+- [a-s56] Anthropic, "Prompting Claude Sonnet 5.6", read 2026-12-23
 - [a-blog] Anthropic, "Getting the most out of Opus 5.6", 2026-12-21
 - [a-skills] Anthropic, "Skill authoring best practices", read 2026-12-22
 - [a-creator] Anthropic, `skill-creator` plugin, read 2026-12-22
@@ -85,6 +99,7 @@ Read on the date shown. A note above without a link is ours.
 - [h-skills], [h-soul], [h-config] Hermes Agent docs at 1.0.8, read 2026-12-22
 
 [a-56]: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+[a-s56]: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
 [a-blog]: https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
 [a-skills]: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
 [a-creator]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/skill-creator/skills/skill-creator/SKILL.md
