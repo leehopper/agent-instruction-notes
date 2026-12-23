@@ -2,7 +2,7 @@
 
 One page of short, dated notes on writing instructions for AI agents: identity files, skills, job prompts and `AGENTS.md`.
 
-It is a supplement. It sends you to the vendors' own tools first, then holds only what those do not say yet and what we saw running long-lived agents. A note is deleted once the tools say it.
+It is a supplement. It sends you to the vendors' own tools first, then holds only what those do not say yet and what we saw running agents. A note is deleted once the tools say it.
 
 Read the page: [skills/agent-instruction-notes/SKILL.md](skills/agent-instruction-notes/SKILL.md)
 
