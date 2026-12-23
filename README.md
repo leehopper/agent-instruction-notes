@@ -1,8 +1,8 @@
 # agent-instruction-notes
 
-One page of short, dated notes on writing instructions for AI agents: identity files, skills, job prompts and `AGENTS.md`.
+One page of dated notes on writing instructions for AI agents: identity files, skills, job prompts and `AGENTS.md`. A side file holds what one code review tool's move to a new model showed.
 
-It is a supplement. It sends you to the vendors' own tools first, then holds only what those do not say yet and what we saw running agents. A note is deleted once the tools say it.
+It is a supplement. It points to the vendors' own tools, sums up the vendor guidance that most often changes standing agent text, and adds what we saw running agents. Our own notes are observations from small runs, not rules, and one is deleted once the vendors say it.
 
 Read the page: [skills/agent-instruction-notes/SKILL.md](skills/agent-instruction-notes/SKILL.md)
 
